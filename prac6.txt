@@ -1,0 +1,45 @@
+
+# 1. Go to Hadoop configuration directory
+cd $HADOOP_HOME/etc/hadoop
+
+# 2. Display yarn-site.xml
+cat yarn-site.xml
+
+# 3. Open yarn-site.xml
+nano yarn-site.xml
+
+# 4. Check ResourceManager configuration
+grep -E "yarn.resourcemanager.hostname" yarn-site.xml
+
+# 5. Check NodeManager memory allocation
+grep -E "yarn.nodemanager.resource.memory-mb" yarn-site.xml
+
+# 6. Check maximum container allocation
+grep -E "yarn.scheduler.maximum-allocation-mb" yarn-site.xml
+
+# 7. Check NodeManager CPU allocation
+grep -E "yarn.nodemanager.resource.cpu-vcores" yarn-site.xml
+
+# 8. Start YARN services
+start-yarn.sh
+
+# 9. Check running Hadoop processes
+jps
+
+# 10. List YARN nodes
+yarn node -list
+
+# 11. Get YARN cluster metrics
+yarn cluster
+
+# 12. Check YARN version
+yarn version
+
+# 13. Check ResourceManager web/service information
+yarn rmadmin -getServiceState rm1
+
+# 14. Check NodeManager status
+yarn node -list -all
+
+# 15. Stop YARN services when required
+stop-yarn.sh
