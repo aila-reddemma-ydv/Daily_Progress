@@ -1,0 +1,45 @@
+
+# 1. Check the large file in HDFS
+hdfs dfs -ls -h /log_analytics/large_input
+
+# 2. Check HDFS file size
+hdfs dfs -du -h /log_analytics/large_input
+
+# 3. Run FSCK on the large log file
+hdfs fsck /log_analytics/large_input/logfiles_1GB.log
+
+# 4. Display file and block information
+hdfs fsck /log_analytics/large_input/logfiles_1GB.log -files -blocks
+
+# 5. Display block locations
+hdfs fsck /log_analytics/large_input/logfiles_1GB.log -files -blocks -locations
+
+# 6. Check HDFS health
+hdfs fsck /
+
+# 7. Check HDFS health summary
+hdfs fsck / -health
+
+# 8. Check DataNode and cluster information
+hdfs dfsadmin -report
+
+# 9. Check HDFS filesystem capacity
+hdfs dfs -df -h /
+
+# 10. Check HDFS disk usage
+hdfs dfs -du -h /log_analytics
+
+# 11. Check the replication factor of the file
+hdfs getfacl /log_analytics/large_input/logfiles_1GB.log
+
+# 12. Check configured replication factor
+hdfs getconf -confKey dfs.replication
+
+# 13. Check configured block size
+hdfs getconf -confKey dfs.blocksize
+
+# 14. Check file status
+hdfs dfs -stat "%n %b bytes" /log_analytics/large_input/logfiles_1GB.log
+
+# 15. Check HDFS root health again
+hdfs fsck / -files -blocks
