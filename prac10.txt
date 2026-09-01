@@ -1,0 +1,52 @@
+
+# 1. Check the original log file
+ls -lh /home/rgukt/Downloads/logfiles.log
+
+# 2. Check the original file size
+stat -c%s /home/rgukt/Downloads/logfiles.log
+
+# 3. Create an empty large log file
+> ~/logfiles_1GB.log
+
+# 4. Append the source log file repeatedly
+# Repeat this command until the file reaches approximately 1 GB
+cat /home/rgukt/Downloads/logfiles.log >> ~/logfiles_1GB.log
+
+# 5. Check the current size
+ls -lh ~/logfiles_1GB.log
+
+# 6. Check the exact size in bytes
+stat -c%s ~/logfiles_1GB.log
+
+# 7. Check the number of log records
+wc -l ~/logfiles_1GB.log
+
+# 8. Display the first few records
+head ~/logfiles_1GB.log
+
+# 9. Display the last few records
+tail ~/logfiles_1GB.log
+
+# 10. Create the HDFS large-input directory
+hdfs dfs -mkdir -p /log_analytics/large_input
+
+# 11. Upload the large log file to HDFS
+hdfs dfs -put ~/logfiles_1GB.log /log_analytics/large_input/
+
+# 12. Verify the uploaded file
+hdfs dfs -ls -h /log_analytics/large_input
+
+# 13. Check HDFS file size
+hdfs dfs -du -h /log_analytics/large_input
+
+# 14. Check exact HDFS file size
+hdfs dfs -stat "%n %b bytes" /log_analytics/large_input/logfiles_1GB.log
+
+# 15. Check HDFS blocks
+hdfs fsck /log_analytics/large_input/logfiles_1GB.log -files -blocks
+
+# 16. Check block locations
+hdfs fsck /log_analytics/large_input/logfiles_1GB.log -files -blocks -locations
+
+# 17. Check HDFS cluster status
+hdfs dfsadmin -report
