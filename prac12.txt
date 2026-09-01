@@ -1,0 +1,51 @@
+
+# 1. Check Hadoop version
+hadoop version
+
+# 2. Check the MapReduce examples JAR
+ls -lh $HADOOP_HOME/share/hadoop/mapreduce/
+
+# 3. Verify the WordCount example JAR
+ls -lh $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.4.2.jar
+
+# 4. Check the large input file in HDFS
+hdfs dfs -ls -h /log_analytics/large_input
+
+# 5. Check the input file size
+hdfs dfs -du -h /log_analytics/large_input
+
+# 6. Create the output parent directory
+hdfs dfs -mkdir -p /log_analytics/output
+
+# 7. Check whether the WordCount output already exists
+hdfs dfs -ls /log_analytics/output/wordcount
+
+# 8. Remove old output if it already exists
+hdfs dfs -rm -r /log_analytics/output/wordcount
+
+# 9. Run MapReduce WordCount
+hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.4.2.jar wordcount /log_analytics/large_input/logfiles_1GB.log /log_analytics/output/wordcount
+
+# 10. Check the WordCount output
+hdfs dfs -ls /log_analytics/output/wordcount
+
+# 11. Display WordCount results
+hdfs dfs -cat /log_analytics/output/wordcount/part-r-00000
+
+# 12. Display the first few WordCount results
+hdfs dfs -cat /log_analytics/output/wordcount/part-r-00000 | head
+
+# 13. Check output file size
+hdfs dfs -du -h /log_analytics/output/wordcount
+
+# 14. Check MapReduce job status
+mapred job -list
+
+# 15. Check YARN applications
+yarn application -list
+
+# 16. Check YARN nodes
+yarn node -list
+
+# 17. Check HDFS cluster status
+hdfs dfsadmin -report
