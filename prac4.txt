@@ -1,0 +1,39 @@
+
+# 1. Go to Hadoop configuration directory
+cd $HADOOP_HOME/etc/hadoop
+
+# 2. Verify HDFS configuration
+cat hdfs-site.xml
+
+# 3. Verify core Hadoop configuration
+cat core-site.xml
+
+# 4. Check Hadoop version
+hadoop version
+
+# 5. Check HDFS version
+hdfs version
+
+# 6. Check NameNode storage directory
+ls -lh ~/hadoop_data/namenode
+
+# 7. Format the NameNode
+hdfs namenode -format
+
+# 8. Check NameNode directory after formatting
+ls -lh ~/hadoop_data/namenode
+
+# 9. Check NameNode metadata directory
+ls -lh ~/hadoop_data/namenode/current
+
+# 10. Start HDFS services
+start-dfs.sh
+
+# 11. Check running Hadoop processes
+jps
+
+# 12. Check HDFS root directory
+hdfs dfs -ls /
+
+# 13. Check HDFS cluster report
+hdfs dfsadmin -report
