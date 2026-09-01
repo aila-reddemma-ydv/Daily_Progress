@@ -1,0 +1,45 @@
+
+# 1. Go to Hadoop configuration directory
+cd $HADOOP_HOME/etc/hadoop
+
+# 2. Start HDFS services
+start-dfs.sh
+
+# 3. Check running Hadoop processes
+jps
+
+# 4. Check HDFS cluster report
+hdfs dfsadmin -report
+
+# 5. Check HDFS root directory
+hdfs dfs -ls /
+
+# 6. Check HDFS safe mode status
+hdfs dfsadmin -safemode get
+
+# 7. Check NameNode service
+hdfs getconf -confKey fs.defaultFS
+
+# 8. Check configured NameNode directory
+hdfs getconf -confKey dfs.namenode.name.dir
+
+# 9. Check configured DataNode directory
+hdfs getconf -confKey dfs.datanode.data.dir
+
+# 10. Check HDFS filesystem health
+hdfs fsck /
+
+# 11. Check HDFS filesystem health summary
+hdfs fsck / -files -blocks -locations
+
+# 12. List HDFS root with human-readable sizes
+hdfs dfs -ls -h /
+
+# 13. Check HDFS disk usage
+hdfs dfs -df -h /
+
+# 14. Check HDFS directories
+hdfs dfs -ls -R /
+
+# 15. Stop HDFS services when required
+stop-dfs.sh
