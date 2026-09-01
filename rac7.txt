@@ -1,0 +1,66 @@
+
+# 1. Check HDFS root directory
+hdfs dfs -ls /
+
+# 2. Create a project directory in HDFS
+hdfs dfs -mkdir -p /log_analytics
+
+# 3. Create input directory
+hdfs dfs -mkdir -p /log_analytics/input
+
+# 4. Create large input directory
+hdfs dfs -mkdir -p /log_analytics/large_input
+
+# 5. List project directories
+hdfs dfs -ls /log_analytics
+
+# 6. List all files recursively
+hdfs dfs -ls -R /log_analytics
+
+# 7. Check local files before uploading
+ls -lh ~/Downloads/
+
+# 8. Upload a local file to HDFS
+hdfs dfs -put ~/small_log.log /log_analytics/input/
+
+# 9. Verify uploaded file
+hdfs dfs -ls -h /log_analytics/input
+
+# 10. Display HDFS file contents
+hdfs dfs -cat /log_analytics/input/small_log.log
+
+# 11. Display first few lines of an HDFS file
+hdfs dfs -cat /log_analytics/input/small_log.log | head
+
+# 12. Check HDFS file size
+hdfs dfs -du -h /log_analytics/input
+
+# 13. Check total HDFS disk usage
+hdfs dfs -du -h /log_analytics
+
+# 14. Check HDFS available space
+hdfs dfs -df -h /
+
+# 15. Copy a file within HDFS
+hdfs dfs -cp /log_analytics/input/small_log.log /log_analytics/
+
+# 16. Verify copied file
+hdfs dfs -ls -h /log_analytics
+
+# 17. Move a file within HDFS
+hdfs dfs -mv /log_analytics/small_log.log /log_analytics/input/
+
+# 18. Check file information
+hdfs dfs -stat "%n %b bytes" /log_analytics/input/small_log.log
+
+# 19. Remove a file
+hdfs dfs -rm /log_analytics/input/small_log.log
+
+# 20. Remove a directory recursively
+hdfs dfs -rm -r /log_analytics/test
+
+# 21. Check HDFS health
+hdfs fsck /
+
+# 22. Check HDFS cluster report
+hdfs dfsadmin -report
