@@ -1,0 +1,55 @@
+
+
+# 1. Go to Hadoop configuration directory
+cd $HADOOP_HOME/etc/hadoop
+
+# 2. Display HDFS configuration
+cat hdfs-site.xml
+
+# 3. Check HDFS block size
+grep -E "dfs.blocksize" hdfs-site.xml
+
+# 4. Check HDFS replication factor
+grep -E "dfs.replication" hdfs-site.xml
+
+# 5. Check NameNode storage directory
+grep -E "dfs.namenode.name.dir" hdfs-site.xml
+
+# 6. Check DataNode storage directory
+grep -E "dfs.datanode.data.dir" hdfs-site.xml
+
+# 7. Get the configured block size
+hdfs getconf -confKey dfs.blocksize
+
+# 8. Get the configured replication factor
+hdfs getconf -confKey dfs.replication
+
+# 9. Get the NameNode storage directory
+hdfs getconf -confKey dfs.namenode.name.dir
+
+# 10. Get the DataNode storage directory
+hdfs getconf -confKey dfs.datanode.data.dir
+
+# 11. Check the large log file
+hdfs dfs -ls -h /log_analytics/large_input
+
+# 12. Check file size
+hdfs dfs -du -h /log_analytics/large_input
+
+# 13. Analyze file blocks
+hdfs fsck /log_analytics/large_input/logfiles_1GB.log -files -blocks
+
+# 14. Analyze block locations
+hdfs fsck /log_analytics/large_input/logfiles_1GB.log -files -blocks -locations
+
+# 15. Check HDFS cluster report
+hdfs dfsadmin -report
+
+# 16. Check HDFS filesystem health
+hdfs fsck /
+
+# 17. Check HDFS disk capacity
+hdfs dfs -df -h /
+
+# 18. Check HDFS disk usage
+hdfs dfs -du -h /log_analytics
