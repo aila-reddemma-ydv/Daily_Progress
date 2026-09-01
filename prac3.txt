@@ -1,0 +1,37 @@
+
+
+# 1. Go to Hadoop configuration directory
+cd $HADOOP_HOME/etc/hadoop
+
+# 2. Display hdfs-site.xml
+cat hdfs-site.xml
+
+# 3. Open hdfs-site.xml for configuration
+nano hdfs-site.xml
+
+# 4. Check HDFS block size
+grep -E "dfs.blocksize" hdfs-site.xml
+
+# 5. Check HDFS replication factor
+grep -E "dfs.replication" hdfs-site.xml
+
+# 6. Check NameNode directory configuration
+grep -E "dfs.namenode.name.dir" hdfs-site.xml
+
+# 7. Check DataNode directory configuration
+grep -E "dfs.datanode.data.dir" hdfs-site.xml
+
+# 8. Check Hadoop data directory
+ls -lh ~/hadoop_data
+
+# 9. Check NameNode storage directory
+ls -lh ~/hadoop_data/namenode
+
+# 10. Check DataNode storage directory
+ls -lh ~/hadoop_data/datanode
+
+# 11. Check HDFS configuration
+cat $HADOOP_HOME/etc/hadoop/hdfs-site.xml
+
+# 12. Check HDFS version
+hdfs version
