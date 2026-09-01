@@ -1,0 +1,45 @@
+
+# 1. Check the local log file
+ls -lh /home/rgukt/Downloads/logfiles.log
+
+# 2. Check the number of log records
+wc -l /home/rgukt/Downloads/logfiles.log
+
+# 3. Create the log analytics directory in HDFS
+hdfs dfs -mkdir -p /log_analytics
+
+# 4. Create the input directory
+hdfs dfs -mkdir -p /log_analytics/input
+
+# 5. Create the large input directory
+hdfs dfs -mkdir -p /log_analytics/large_input
+
+# 6. List the log analytics directories
+hdfs dfs -ls /log_analytics
+
+# 7. Upload the log file to HDFS
+hdfs dfs -put /home/rgukt/Downloads/logfiles.log /log_analytics/input/
+
+# 8. Verify the uploaded file
+hdfs dfs -ls -h /log_analytics/input
+
+# 9. Check the HDFS file size
+hdfs dfs -du -h /log_analytics/input
+
+# 10. Check the uploaded file status
+hdfs dfs -stat "%n %b bytes" /log_analytics/input/logfiles.log
+
+# 11. Display the first few log records
+hdfs dfs -cat /log_analytics/input/logfiles.log | head
+
+# 12. Count the lines in the HDFS file
+hdfs dfs -cat /log_analytics/input/logfiles.log | wc -l
+
+# 13. Check HDFS available storage
+hdfs dfs -df -h /
+
+# 14. Check HDFS cluster status
+hdfs dfsadmin -report
+
+# 15. Check HDFS file blocks
+hdfs fsck /log_analytics/input/logfiles.log -files -blocks -locations
