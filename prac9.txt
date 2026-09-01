@@ -1,0 +1,48 @@
+
+# 1. Check the original log file
+ls -lh /home/rgukt/Downloads/logfiles.log
+
+# 2. Check the number of records in the original file
+wc -l /home/rgukt/Downloads/logfiles.log
+
+# 3. Create a small log file with the first 5000 records
+head -n 5000 /home/rgukt/Downloads/logfiles.log > ~/small_log.log
+
+# 4. Check the small file size
+ls -lh ~/small_log.log
+
+# 5. Check the number of lines
+wc -l ~/small_log.log
+
+# 6. Display the first few records
+head ~/small_log.log
+
+# 7. Display the last few records
+tail ~/small_log.log
+
+# 8. Create HDFS input directory
+hdfs dfs -mkdir -p /log_analytics/input
+
+# 9. Upload the small log file to HDFS
+hdfs dfs -put ~/small_log.log /log_analytics/input/
+
+# 10. Verify the uploaded file
+hdfs dfs -ls -h /log_analytics/input
+
+# 11. Check the HDFS file size
+hdfs dfs -du -h /log_analytics/input
+
+# 12. Display the first few HDFS records
+hdfs dfs -cat /log_analytics/input/small_log.log | head
+
+# 13. Count records in the HDFS file
+hdfs dfs -cat /log_analytics/input/small_log.log | wc -l
+
+# 14. Check HDFS file information
+hdfs dfs -stat "%n %b bytes" /log_analytics/input/small_log.log
+
+# 15. Check HDFS blocks
+hdfs fsck /log_analytics/input/small_log.log -files -blocks -locations
+
+# 16. Check HDFS cluster status
+hdfs dfsadmin -report
