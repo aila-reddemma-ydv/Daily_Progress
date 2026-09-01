@@ -1,0 +1,33 @@
+
+# 1. Go to Hadoop configuration directory
+cd $HADOOP_HOME/etc/hadoop
+
+# 2. Check core-site.xml
+cat core-site.xml
+
+# 3. Open core-site.xml for configuration
+nano core-site.xml
+
+# 4. Check the default filesystem configuration
+grep -n "fs.defaultFS" core-site.xml
+
+# 5. Check the complete core-site.xml configuration
+grep -A2 -B2 "fs.defaultFS" core-site.xml
+
+# 6. Verify HADOOP_HOME
+echo $HADOOP_HOME
+
+# 7. Verify JAVA_HOME
+echo $JAVA_HOME
+
+# 8. Check Hadoop version
+hadoop version
+
+# 9. Check HDFS version
+hdfs version
+
+# 10. Test the configured default filesystem
+hdfs dfs -ls /
+
+# 11. Check Hadoop configuration files
+ls -lh $HADOOP_HOME/etc/hadoop
